@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gestiona los productos de Mi Tienda desde un solo panel." />
   <title>Mi Tienda — Gestión de Productos</title>
 
   <!-- Fuente moderna -->
@@ -19,21 +20,38 @@
   <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
   <header class="navbar">
     <div class="contenedor nav-contenido">
-      <a href="index.html" class="logo"> Mi<strong>Tienda</strong></a>
-      <nav class="nav-links">
-        <a href="index.html">Inicio</a>
-        <a href="#productos">Productos</a>
+      <a href="index.html" class="logo" aria-label="Mi Tienda, inicio">
+        <span class="logo-marca">M</span>
+        Mi<strong>Tienda</strong>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menuPrincipal"
+        aria-label="Abrir menú de navegación">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="menuPrincipal" aria-label="Navegación principal">
+        <a href="inicio.html">Inicio</a>
+        <a href="#productos" aria-current="page">Productos</a>
         <a href="contacto.html">Contacto</a>
+        <a href="resenas.html">Reseñas</a>
       </nav>
     </div>
   </header>
 
   <!-- ===== CONTENIDO PRINCIPAL ===== -->
   <main class="contenedor" id="inicio">
-    <div class="encabezado-principal">
-      <h1>Sistema de Gestión de Productos</h1>
-      <p>Panel de control conectado a MySQL y Express</p>
-    </div>
+    <section class="encabezado-principal" aria-labelledby="tituloInicio">
+      <p class="inicio-etiqueta">Panel administrativo</p>
+      <h1 id="tituloInicio">Gestiona tu tienda fácilmente</h1>
+      <p>Registra, edita y controla tus productos desde un solo lugar.</p>
+      <div class="inicio-acciones">
+        <a class="btn btn-hero" href="#registro">Registrar producto</a>
+        <a class="btn btn-hero-secundario" href="#productos">Ver productos</a>
+      </div>
+    </section>
 
     <div class="panel-tienda">
       <!-- SECCIÓN 1: Formulario de Registro -->
@@ -43,6 +61,8 @@
         <form id="formularioProducto">
           <!-- Campo oculto para almacenar el ID en caso de edición -->
           <input type="hidden" id="productoId" value="" />
+
+          <input type="hidden" id="imagenUrlActual" value="" />
 
           <div class="campo">
             <label for="nombre">Nombre del producto:</label>
@@ -59,6 +79,19 @@
             <input type="number" id="stock" placeholder="Ej: 10" required />
           </div>
 
+          <div class="campo">
+            <label for="imagenArchivo">Imagen del Producto</label>
+            <input type="file" name="Holaaaa" id="imagenArchivo" accept="image/*" class="input-archivo" />
+            <small class="ayuda-campo">Puedes elegir una imagen de tu galería</small>
+
+            <!-- Contenedor de vista previa de la imagen seleccionada o actual -->
+            <div id="contenedorVistaPrevia" class="vista-previa-contenedor" style="display: none;">
+              <img src="" alt="Vista previa del producto" id="vistaPreviaImagen">
+              <span id="TextoVistaPrevia">Imagen Seleccionada</span>
+            </div>
+          </div>
+
+          
           <div class="acciones-form">
             <button type="submit" id="btnGuardar" class="btn btn-guardar">Guardar Producto</button>
             <button type="button" id="btnCancelar" class="btn btn-cancelar" style="display: none;">Cancelar</button>
