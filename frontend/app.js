@@ -72,6 +72,32 @@ if (imagenArchivoInput) {
   });
 }
 
+const menuToggle = document.querySelector(".menu-toggle");
+const menuPrincipal = document.getElementById("menuPrincipal");
+
+if (menuToggle && menuPrincipal) {
+  const cerrarMenu = () => {
+    menuPrincipal.classList.remove("abierto");
+    menuToggle.classList.remove("abierto");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menú de navegación");
+  };
+
+  menuToggle.addEventListener("click", () => {
+    const menuAbierto = menuToggle.getAttribute("aria-expanded") === "true";
+    menuPrincipal.classList.toggle("abierto", !menuAbierto);
+    menuToggle.classList.toggle("abierto", !menuAbierto);
+    menuToggle.setAttribute("aria-expanded", String(!menuAbierto));
+    menuToggle.setAttribute("aria-label", menuAbierto ? "Abrir menú de navegación" : "Cerrar menú de navegación");
+  });
+
+  menuPrincipal.addEventListener("click", (event) => {
+    if (event.target instanceof HTMLAnchorElement) {
+      cerrarMenu();
+    }
+  });
+}
+
 // 1. Función para consultar los productos y mostrarlos en el DOM (READ)
 async function cargarProductos() {
   if (!listaProductos) return;
